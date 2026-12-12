@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desa Suka Maju - Portal Digital & Layanan Masyarakat</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Plus Jakarta Sans & Fredoka untuk nuansa 3D Clay Modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js untuk Infografis & Pendapatan Desa -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-main: #f0f4ff;
+            --clay-white: #ffffff;
+            --clay-blue: #4f86f7;
+            --clay-pink: #ff6b9d;
+            --clay-yellow: #ffbe0b;
+            --clay-green: #06d6a0;
+            --clay-purple: #8338ec;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #fdf2f8 100%);
+            color: #1e293b;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .font-clay {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* 3D Claymorphism Card Style */
+        .clay-card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 28px;
+            box-shadow: 
+                12px 12px 24px rgba(163, 177, 198, 0.35),
+                -8px -8px 20px rgba(255, 255, 255, 0.9),
+                inset 4px 4px 10px rgba(255, 255, 255, 0.8),
+                inset -4px -4px 10px rgba(163, 177, 198, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .clay-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 3D Clay Colored Variants */
+        .clay-blue {
+            background: linear-gradient(145deg, #5c93ff, #3b71e8);
+            color: white;
+            border-radius: 26px;
+            box-shadow: 
+                10px 10px 20px rgba(59, 113, 232, 0.35),
+                inset 5px 5px 10px rgba(255, 255, 255, 0.45),
+                inset -5px -5px 10px rgba(29, 78, 216, 0.4);
+        }
+
+        .clay-pink {
+            background: linear-gradient(145deg, #ff7eb3, #f43f5e);
+            color: white;
+            border-radius: 26px;
+            box-shadow: 
+                10px 10px 20px rgba(244, 63, 94, 0.35),
+                inset 5px 5px 10px rgba(255, 255, 255, 0.45),
+                inset -5px -5px 10px rgba(190, 18, 60, 0.4);
+        }
+
+        .clay-green {
+            background: linear-gradient(145deg, #2ce6b5, #059669);
+            color: white;
+            border-radius: 26px;
+            box-shadow: 
+                10px 10px 20px rgba(5, 150, 105, 0.35),
+                inset 5px 5px 10px rgba(255, 255, 255, 0.45),
+                inset -5px -5px 10px rgba(4, 120, 87, 0.4);
+        }
+
+        .clay-yellow {
+            background: linear-gradient(145deg, #ffd147, #f59e0b);
+            color: #1e293b;
+            border-radius: 26px;
+            box-shadow: 
+                10px 10px 20px rgba(245, 158, 11, 0.35),
+                inset 5px 5px 10px rgba(255, 255, 255, 0.6),
+                inset -5px -5px 10px rgba(180, 83, 9, 0.3);
+        }
+
+        .clay-purple {
+            background: linear-gradient(145deg, #9d5cff, #6d28d9);
+            color: white;
+            border-radius: 26px;
+            box-shadow: 
+                10px 10px 20px rgba(109, 40, 217, 0.35),
+                inset 5px 5px 10px rgba(255, 255, 255, 0.45),
+                inset -5px -5px 10px rgba(76, 29, 149, 0.4);
+        }
+
+        /* 3D Clay Buttons */
+        .clay-btn {
+            border-radius: 18px;
+            font-weight: 700;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 
+                6px 6px 12px rgba(163, 177, 198, 0.4),
+                inset 3px 3px 6px rgba(255, 255, 255, 0.6),
+                inset -3px -3px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .clay-btn:active {
+            transform: scale(0.95);
+            box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .clay-input {
+            background: #f8fafc;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            box-shadow: inset 4px 4px 8px rgba(148, 163, 184, 0.18), inset -4px -4px 8px #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .clay-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: #ffffff;
+        }
+
+        /* Floating 3D Blobs */
+        .blob-bg {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.55;
+            animation: floatBlob 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -40px) scale(1.1); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .nav-pill.active {
+            background: linear-gradient(145deg, #6366f1, #4f46e5);
+            color: white;
+            box-shadow: 4px 4px 12px rgba(79, 70, 229, 0.35), inset 2px 2px 5px rgba(255,255,255,0.4);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- Dekorasi Latar 3D Clay Blobs -->
+    <div class="blob-bg w-96 h-96 bg-blue-300 top-[-50px] left-[-80px]"></div>
+    <div class="blob-bg w-96 h-96 bg-pink-300 bottom-[-50px] right-[-80px]" style="animation-delay: 3s;"></div>
+    <div class="blob-bg w-72 h-72 bg-amber-200 top-1/2 left-1/3" style="animation-delay: 6s;"></div>
+
+    <!-- Toast Notification Container (Pengganti alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm"></div>
+
+    <!-- Header & Navigasi Utama -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+        <nav class="clay-card max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo Desa -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+                <div class="w-12 h-12 clay-blue flex items-center justify-center text-2xl shadow-lg">
+                    <i class="fa-solid fa-mountain-sun"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-800 leading-none">Desa Suka Maju</h1>
+                    <p class="text-xs font-semibold text-indigo-600 tracking-wide mt-0.5">Smart Village • Digital & Mandiri</p>
+                </div>
+            </div>
+
+            <!-- Menu Navigasi Desktop & Tablet -->
+            <div class="hidden xl:flex items-center gap-1.5 bg-slate-100/80 p-1.5 rounded-2xl">
+                <button onclick="switchTab('home')" data-tab="home" class="nav-pill active px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-indigo-600 transition">1. Home</button>
+                <button onclick="switchTab('profil')" data-tab="profil" class="nav-pill px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-indigo-600 transition">2. Profil Desa</button>
+                <button onclick="switchTab('infografis')" data-tab="infografis" class="nav-pill px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-indigo-600 transition">3. Infografis</button>
+                <button onclick="switchTab('berita')" data-tab="berita" class="nav-pill px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-indigo-600 transition">4. Berita</button>
+                <button onclick="switchTab('peta')" data-tab="peta" class="nav-pill px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-indigo-600 transition">5. Peta Desa</button>
+                <button onclick="switchTab('struktur')" data-tab="struktur" class="nav-pill px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-indigo-600 transition">6. Struktur</button>
+                <button onclick="switchTab('pendapatan')" data-tab="pendapatan" class="nav-pill px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-indigo-600 transition">7. Pendapatan</button>
+                <button onclick="switchTab('layanan')" data-tab="layanan" class="nav-pill px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-indigo-600 transition">8. Layanan</button>
+            </div>
+
+            <!-- Tombol Menu Mobile & Trigger Admin Tersembunyi di Pojok Kanan -->
+            <div class="flex items-center gap-2">
+                <span id="admin-badge" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 border border-emerald-300 items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Mode Admin
+                </span>
+                
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden clay-btn bg-indigo-50 text-indigo-600 px-3.5 py-2.5 text-sm">
+                    <i class="fa-solid fa-bars"></i> Menu
+                </button>
+
+                <!-- TOMBOL TERSEMBUNYI ADMIN DI POJOK KANAN (Ikon Angin / Cloud Breeze halus) -->
+                <button onclick="openAdminTrigger()" title="Sistem" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-indigo-400 hover:bg-indigo-50/50 transition-all opacity-40 hover:opacity-100 focus:outline-none">
+                    <i class="fa-solid fa-wind text-sm"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Dropdown Mobile Menu -->
+        <div id="mobile-menu" class="hidden xl:hidden clay-card max-w-7xl mx-auto mt-2 p-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button onclick="switchTab('home')" data-tab="home" class="nav-pill active px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-left">1. Home</button>
+            <button onclick="switchTab('profil')" data-tab="profil" class="nav-pill px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-left">2. Profil Desa</button>
+            <button onclick="switchTab('infografis')" data-tab="infografis" class="nav-pill px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-left">3. Infografis</button>
+            <button onclick="switchTab('berita')" data-tab="berita" class="nav-pill px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-left">4. Berita</button>
+            <button onclick="switchTab('peta')" data-tab="peta" class="nav-pill px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-left">5. Peta Desa</button>
+            <button onclick="switchTab('struktur')" data-tab="struktur" class="nav-pill px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-left">6. Struktur Pemerintah</button>
+            <button onclick="switchTab('pendapatan')" data-tab="pendapatan" class="nav-pill px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-left">7. Pendapatan Desa</button>
+            <button onclick="switchTab('layanan')" data-tab="layanan" class="nav-pill px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-left">8. Layanan</button>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- 1. MENU HOME                                              -->
+        <!-- ========================================================= -->
+        <section id="tab-home" class="tab-content space-y-8">
+            <!-- Hero Banner 3D Clay -->
+            <div class="clay-card p-6 sm:p-10 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs sm:text-sm">
+                            <i class="fa-solid fa-sparkles text-amber-500"></i> Portal Digital Terpadu Desa Suka Maju
+                        </span>
+                        <h2 id="hero-title" class="text-3xl sm:text-5xl font-bold text-slate-800 leading-tight">
+                            Membangun Desa <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500">Cerdas, Sejahtera & Transparan</span>
+                        </h2>
+                        <p id="hero-subtitle" class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                            Selamat datang di website resmi Pemerintah Desa Suka Maju. Akses layanan administrasi surat menyurat, transparansi anggaran APBDes, infografis kependudukan, dan informasi terkini langsung dari genggaman Anda.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="switchTab('layanan')" class="clay-btn clay-blue px-6 py-3.5 text-sm sm:text-base flex items-center gap-2">
+                                <i class="fa-solid fa-file-signature"></i> Ajukan Layanan Surat
+                            </button>
+                            <button onclick="switchTab('pendapatan')" class="clay-btn bg-white text-slate-700 px-6 py-3.5 text-sm sm:text-base flex items-center gap-2">
+                                <i class="fa-solid fa-chart-pie text-pink-500"></i> Transparansi APBDes
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Ilustrasi 3D Clay SVG -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-sm clay-purple p-6 text-center relative">
+                            <svg viewBox="0 0 240 200" class="w-full h-48 mx-auto drop-shadow-xl">
+                                <!-- 3D Clay Village Illustration -->
+                                <defs>
+                                    <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#fde047"/>
+                                        <stop offset="100%" stop-color="#f97316"/>
+                                    </linearGradient>
+                                    <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#34d399"/>
+                                        <stop offset="100%" stop-color="#059669"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="185" cy="45" r="26" fill="url(#skyGrad)"/>
+                                <path d="M10,165 Q70,95 140,150 T230,145 L230,190 L10,190 Z" fill="url(#hillGrad)"/>
+                                <!-- Balai Desa 3D -->
+                                <rect x="65" y="105" width="95" height="60" rx="14" fill="#ffffff"/>
+                                <path d="M55,108 L112,68 L170,108 Z" fill="#f43f5e"/>
+                                <rect x="100" y="130" width="24" height="35" rx="8" fill="#6366f1"/>
+                                <circle cx="82" cy="128" r="8" fill="#38bdf8"/>
+                                <circle cx="142" cy="128" r="8" fill="#38bdf8"/>
+                                <!-- Pohon 3D -->
+                                <rect x="36" y="135" width="8" height="25" rx="4" fill="#92400e"/>
+                                <circle cx="40" cy="122" r="18" fill="#10b981"/>
+                                <circle cx="195" cy="128" r="16" fill="#22c55e"/>
+                                <rect x="192" y="140" width="6" height="20" rx="3" fill="#92400e"/>
+                            </svg>
+                            <div class="mt-3 bg-white/20 backdrop-blur-md rounded-2xl p-3 text-white">
+                                <p class="font-bold text-sm">Pelayanan Digital 24/7</p>
+                                <p class="text-xs opacity-90">Kecamatan Harmoni • Kabupaten Sejahtera</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistik Ringkas 3D Clay Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="clay-blue p-6 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase font-bold tracking-wider opacity-85">Total Penduduk</p>
+                        <h3 id="stat-penduduk" class="text-2xl sm:text-3xl font-bold">4.850</h3>
+                        <p class="text-xs opacity-90">Jiwa Terdaftar</p>
+                    </div>
+                </div>
+                <div class="clay-pink p-6 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-house-chimney"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase font-bold tracking-wider opacity-85">Kepala Keluarga</p>
+                        <h3 id="stat-kk" class="text-2xl sm:text-3xl font-bold">1.420</h3>
+                        <p class="text-xs opacity-90">KK Aktif</p>
+                    </div>
+                </div>
+                <div class="clay-green p-6 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase font-bold tracking-wider opacity-85">Wilayah Dusun</p>
+                        <h3 id="stat-dusun" class="text-2xl sm:text-3xl font-bold">4 Dusun</h3>
+                        <p class="text-xs opacity-90">12 RW • 36 RT</p>
+                    </div>
+                </div>
+                <div class="clay-yellow p-6 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-white/40 flex items-center justify-center text-2xl text-amber-900">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase font-bold tracking-wider text-amber-900/80">APBDes 2026</p>
+                        <h3 id="stat-apbdes" class="text-xl sm:text-2xl font-bold text-slate-900">Rp 1,85 M</h3>
+                        <p class="text-xs text-amber-900/90">Transparan & Akuntabel</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Berita Terbaru Preview di Home -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl clay-pink inline-flex items-center justify-center text-sm"><i class="fa-solid fa-newspaper"></i></span>
+                        Kabar Terbaru Desa
+                    </h3>
+                    <button onclick="switchTab('berita')" class="text-sm font-bold text-indigo-600 hover:underline">Lihat Semua Berita →</button>
+                </div>
+                <div id="home-berita-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Diisi otomatis via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. MENU PROFIL DESA                                       -->
+        <!-- ========================================================= -->
+        <section id="tab-profil" class="tab-content hidden space-y-6">
+            <div class="clay-card p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Mengenal Lebih Dekat</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Profil & Sejarah Desa Suka Maju</h2>
+                    </div>
+                    <div class="clay-blue px-4 py-2 text-xs font-bold">Kode Wilayah: 15.08.04.2009</div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div class="bg-indigo-50/70 p-5 rounded-3xl border border-indigo-100">
+                            <h3 class="text-lg font-bold text-indigo-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-book-open text-indigo-600"></i> Sejarah Singkat Desa
+                            </h3>
+                            <p id="profil-sejarah" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Desa Suka Maju berdiri sejak tahun 1978 yang berawal dari pemukiman agraris subur di lereng perbukitan. Dengan semangat gotong royong masyarakat, Desa Suka Maju terus bertransformasi menjadi desa mandiri berbasis agrowisata, UMKM kreatif, dan digitalisasi pelayanan publik.
+                            </p>
+                        </div>
+
+                        <div class="bg-emerald-50/70 p-5 rounded-3xl border border-emerald-100">
+                            <h3 class="text-lg font-bold text-emerald-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-seedling text-emerald-600"></i> Potensi Unggulan Desa
+                            </h3>
+                            <p id="profil-potensi" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Pertanian padi organik, perkebunan kopi & hortikultura, kerajinan anyaman bambu, serta destinasi wisata alam Lembah Hijau Suka Maju yang dikelola langsung oleh BUMDes Maju Bersama.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="clay-purple p-6">
+                            <h3 class="text-xl font-bold mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-eye"></i> Visi Desa Suka Maju
+                            </h3>
+                            <p id="profil-visi" class="text-sm sm:text-base italic opacity-95 leading-relaxed">
+                                "Terwujudnya Desa Suka Maju yang Mandiri, Religius, Berdaya Saing Ekonomi, dan Unggul dalam Pelayanan Publik Berbasis Teknologi Digital."
+                            </p>
+                        </div>
+
+                        <div class="clay-card p-6 bg-amber-50/50">
+                            <h3 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-bullseye text-pink-500"></i> Misi Pembangunan Desa
+                            </h3>
+                            <ul id="profil-misi" class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                                <li>Meningkatkan tata kelola pemerintahan desa yang transparan, bersih, dan berbasis digital.</li>
+                                <li>Memberdayakan ekonomi kerakyatan melalui penguatan BUMDes dan pelaku UMKM lokal.</li>
+                                <li>Meningkatkan kualitas infrastruktur jalan desa, irigasi pertanian, dan sanitasi lingkungan.</li>
+                                <li>Memperkuat nilai-nilai budaya gotong royong, pendidikan, dan kesehatan masyarakat.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. MENU INFOGRAFIS                                        -->
+        <!-- ========================================================= -->
+        <section id="tab-infografis" class="tab-content hidden space-y-6">
+            <div class="clay-card p-6 sm:p-8">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-pink-600">Data Kependudukan Real-Time</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Infografis Statistik Desa Suka Maju</h2>
+                </div>
+
+                <!-- Ringkasan Gender & Kelompok -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="clay-blue p-5 text-center">
+                        <i class="fa-solid fa-person text-3xl mb-2"></i>
+                        <p class="text-xs font-bold uppercase opacity-80">Laki-Laki</p>
+                        <h4 id="info-laki" class="text-2xl font-bold">2.460</h4>
+                    </div>
+                    <div class="clay-pink p-5 text-center">
+                        <i class="fa-solid fa-person-dress text-3xl mb-2"></i>
+                        <p class="text-xs font-bold uppercase opacity-80">Perempuan</p>
+                        <h4 id="info-perempuan" class="text-2xl font-bold">2.390</h4>
+                    </div>
+                    <div class="clay-green p-5 text-center">
+                        <i class="fa-solid fa-graduation-cap text-3xl mb-2"></i>
+                        <p class="text-xs font-bold uppercase opacity-80">Usia Produktif</p>
+                        <h4 id="info-produktif" class="text-2xl font-bold">3.120</h4>
+                    </div>
+                    <div class="clay-yellow p-5 text-center">
+                        <i class="fa-solid fa-store text-3xl mb-2 text-amber-900"></i>
+                        <p class="text-xs font-bold uppercase text-amber-900/80">Pelaku UMKM</p>
+                        <h4 id="info-umkm" class="text-2xl font-bold text-slate-900">185</h4>
+                    </div>
+                </div>
+
+                <!-- Grafik Chart.js -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-5 rounded-3xl shadow-inner border border-slate-100">
+                        <h3 class="font-bold text-slate-700 mb-4 text-center">Distribusi Penduduk Berdasarkan Pendidikan</h3>
+                        <div class="h-64">
+                            <canvas id="chartPendidikan"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-3xl shadow-inner border border-slate-100">
+                        <h3 class="font-bold text-slate-700 mb-4 text-center">Komposisi Mata Pencaharian Warga</h3>
+                        <div class="h-64">
+                            <canvas id="chartPekerjaan"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. MENU BERITA                                            -->
+        <!-- ========================================================= -->
+        <section id="tab-berita" class="tab-content hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Warta & Pengumuman</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Berita & Kegiatan Desa Suka Maju</h2>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="search-berita" onkeyup="renderBerita()" placeholder="Cari berita desa..." class="clay-input px-4 py-2 text-sm">
+                </div>
+            </div>
+
+            <div id="berita-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Daftar berita dirender dinamis -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. MENU PETA DESA                                         -->
+        <!-- ========================================================= -->
+        <section id="tab-peta" class="tab-content hidden space-y-6">
+            <div class="clay-card p-6 sm:p-8">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Geospasial & Wilayah</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Peta Wilayah & Lokasi Strategis Desa</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Peta Interaktif Embed & Visual -->
+                    <div class="lg:col-span-8 rounded-3xl overflow-hidden shadow-lg border-4 border-white h-80 sm:h-96 bg-slate-200 relative">
+                        <iframe 
+                            class="w-full h-full border-0"
+                            loading="lazy"
+                            allowfullscreen
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=102.05%2C-1.35%2C102.15%2C-1.28&amp;layer=mapnik&amp;marker=-1.315%2C102.10">
+                        </iframe>
+                        <div class="absolute bottom-3 left-3 clay-card px-4 py-2 text-xs font-bold text-slate-700">
+                            <i class="fa-solid fa-location-dot text-rose-500"></i> Koordinat Kantor Desa: -1.3150° LS, 102.1000° BT
+                        </div>
+                    </div>
+
+                    <!-- Batas Wilayah & Fasilitas -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="clay-blue p-5">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-compass"></i> Batas Wilayah Desa</h3>
+                            <ul class="text-sm space-y-2 opacity-95">
+                                <li><strong>Utara:</strong> Desa Karya Mulya</li>
+                                <li><strong>Selatan:</strong> Sungai Batang Hari Kecil</li>
+                                <li><strong>Timur:</strong> Desa Mekar Sari</li>
+                                <li><strong>Barat:</strong> Kawasan Hutan Lindung Bukit Hijau</li>
+                            </ul>
+                        </div>
+
+                        <div class="clay-card p-5 bg-white">
+                            <h3 class="font-bold text-slate-800 mb-3"><i class="fa-solid fa-building-flag text-amber-500"></i> Fasilitas Umum Utama</h3>
+                            <div id="peta-fasilitas-list" class="space-y-2 text-sm text-slate-600">
+                                <div class="flex justify-between p-2 rounded-xl bg-slate-50"><span>Kantor Balai Desa</span><span class="font-bold text-indigo-600">Dusun I</span></div>
+                                <div class="flex justify-between p-2 rounded-xl bg-slate-50"><span>Puskesmas Pembantu</span><span class="font-bold text-emerald-600">Dusun II</span></div>
+                                <div class="flex justify-between p-2 rounded-xl bg-slate-50"><span>SDN 01 & SMPN 04</span><span class="font-bold text-pink-600">Dusun I</span></div>
+                                <div class="flex justify-between p-2 rounded-xl bg-slate-50"><span>Pasar Rakyat & BUMDes</span><span class="font-bold text-amber-600">Dusun III</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. MENU STRUKTUR PEMERINTAH                               -->
+        <!-- ========================================================= -->
+        <section id="tab-struktur" class="tab-content hidden space-y-6">
+            <div class="clay-card p-6 sm:p-8">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Perangkat Pemerintahan</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Struktur Organisasi Pemerintah Desa Suka Maju</h2>
+                    <p class="text-sm text-slate-500 mt-1">Periode Masa Bakti 2024 – 2030</p>
+                </div>
+
+                <div id="struktur-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Perangkat desa dirender dinamis -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 7. MENU PENDAPATAN DESA (APBDes)                          -->
+        <!-- ========================================================= -->
+        <section id="tab-pendapatan" class="tab-content hidden space-y-6">
+            <div class="clay-card p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Transparansi Anggaran</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Pendapatan & Realisasi APBDes 2026</h2>
+                    </div>
+                    <div class="clay-green px-5 py-2.5 text-sm font-bold">
+                        Total Anggaran: <span id="total-apbdes-display">Rp 1.850.000.000</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-5 bg-white p-5 rounded-3xl border border-slate-100">
+                        <h3 class="font-bold text-center text-slate-700 mb-3">Proporsi Sumber Pendapatan Desa</h3>
+                        <div class="h-64">
+                            <canvas id="chartPendapatan"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-indigo-50 text-indigo-900 text-xs uppercase">
+                                    <th class="p-3.5 rounded-tl-2xl">Sumber Pendapatan</th>
+                                    <th class="p-3.5">Anggaran (Rp)</th>
+                                    <th class="p-3.5">Realisasi (Rp)</th>
+                                    <th class="p-3.5 rounded-tr-2xl">Capaian</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pendapatan-table-body" class="divide-y divide-slate-100 text-sm">
+                                <!-- Baris anggaran dirender dinamis -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 8. MENU LAYANAN MASYARAKAT                                -->
+        <!-- ========================================================= -->
+        <section id="tab-layanan" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Form Pengajuan Surat Online -->
+                <div class="lg:col-span-7 clay-card p-6 sm:p-8">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Pelayanan Mandiri</span>
+                    <h2 class="text-2xl font-bold text-slate-800 mb-2">Pengajuan Surat & Administrasi Online</h2>
+                    <p class="text-sm text-slate-500 mb-6">Isi formulir di bawah ini untuk mengajukan surat keterangan desa tanpa harus antre lama di kantor desa.</p>
+
+                    <form id="form-layanan-warga" onsubmit="submitLayananWarga(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Sesuai KTP</label>
+                                <input type="text" id="layanan-nama" required placeholder="Contoh: Budi Santoso" class="clay-input w-full px-4 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">NIK (16 Digit)</label>
+                                <input type="text" id="layanan-nik" required maxlength="16" placeholder="1508xxxxxxxxxxxx" class="clay-input w-full px-4 py-2.5 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Aktif</label>
+                                <input type="tel" id="layanan-wa" required placeholder="0812xxxxxxxx" class="clay-input w-full px-4 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Layanan Surat</label>
+                                <select id="layanan-jenis" required class="clay-input w-full px-4 py-2.5 text-sm">
+                                    <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
+                                    <option value="Surat Keterangan Usaha (SKU)">Surat Keterangan Usaha (SKU)</option>
+                                    <option value="Surat Keterangan Tidak Mampu (SKTM)">Surat Keterangan Tidak Mampu (SKTM)</option>
+                                    <option value="Surat Pengantar SKCK">Surat Pengantar SKCK</option>
+                                    <option value="Surat Keterangan Kelahiran/Kematian">Surat Keterangan Kelahiran/Kematian</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Keperluan Tambahan</label>
+                            <textarea id="layanan-keterangan" rows="3" required placeholder="Tuliskan keperluan pengajuan surat Anda..." class="clay-input w-full px-4 py-2.5 text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="clay-btn clay-blue w-full py-3.5 text-sm sm:text-base flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Kirim Permohonan Layanan
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Status Pengajuan Terbaru -->
+                <div class="lg:col-span-5 clay-card p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-pink-500"></i> Antrean & Status Layanan
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4">Pantau status permohonan warga secara real-time.</p>
+                        <div id="layanan-status-list" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                            <!-- Daftar status permohonan -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-4 rounded-2xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-800">
+                        <p class="font-bold mb-1"><i class="fa-solid fa-circle-info"></i> Jam Operasional Kantor Desa:</p>
+                        <p>Senin – Kamis: 08.00 – 15.30 WIB • Jumat: 08.00 – 11.30 WIB</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- DASHBOARD ADMIN CRUD LENGKAP (MUNCUL SAAT ADMIN LOGIN)    -->
+        <!-- ========================================================= -->
+        <section id="tab-admin" class="tab-content hidden space-y-6">
+            <div class="clay-card p-6 sm:p-8 border-2 border-indigo-300">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 clay-purple flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800">Dasbor Kontrol Admin Desa Suka Maju</h2>
+                            <p class="text-xs text-slate-500">Kelola seluruh konten database Firebase secara langsung (CRUD Real-time)</p>
+                        </div>
+                    </div>
+                    <button onclick="logoutAdmin()" class="clay-btn clay-pink px-4 py-2 text-xs sm:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i> Keluar Mode Admin
+                    </button>
+                </div>
+
+                <!-- Sub-Tab Navigasi Admin -->
+                <div class="flex flex-wrap gap-2 mb-6 bg-slate-100 p-2 rounded-2xl">
+                    <button onclick="switchAdminSubTab('crud-profil')" class="admin-sub-btn active px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Profil & Statistik</button>
+                    <button onclick="switchAdminSubTab('crud-berita')" class="admin-sub-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white">Kelola Berita</button>
+                    <button onclick="switchAdminSubTab('crud-struktur')" class="admin-sub-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white">Struktur Pemerintah</button>
+                    <button onclick="switchAdminSubTab('crud-pendapatan')" class="admin-sub-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white">Pendapatan APBDes</button>
+                    <button onclick="switchAdminSubTab('crud-layanan')" class="admin-sub-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white">Verifikasi Layanan Warga</button>
+                </div>
+
+                <!-- 1. CRUD Profil & Infografis -->
+                <div id="crud-profil" class="admin-sub-content space-y-4">
+                    <h3 class="font-bold text-lg text-slate-800">Update Profil, Visi Misi & Statistik Infografis</h3>
+                    <form onsubmit="saveProfilAdmin(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs font-bold text-slate-600">Total Penduduk (Jiwa)</label>
+                            <input type="number" id="adm-penduduk" class="clay-input w-full px-3 py-2 text-sm" value="4850">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-600">Total Kepala Keluarga (KK)</label>
+                            <input type="number" id="adm-kk" class="clay-input w-full px-3 py-2 text-sm" value="1420">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-600">Penduduk Laki-Laki</label>
+                            <input type="number" id="adm-laki" class="clay-input w-full px-3 py-2 text-sm" value="2460">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-600">Penduduk Perempuan</label>
+                            <input type="number" id="adm-perempuan" class="clay-input w-full px-3 py-2 text-sm" value="2390">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="text-xs font-bold text-slate-600">Sejarah Desa</label>
+                            <textarea id="adm-sejarah" rows="2" class="clay-input w-full px-3 py-2 text-sm"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="text-xs font-bold text-slate-600">Visi Desa</label>
+                            <textarea id="adm-visi" rows="2" class="clay-input w-full px-3 py-2 text-sm"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <button type="submit" class="clay-btn clay-green px-6 py-2.5 text-sm">Simpan Perubahan Profil & Statistik</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 2. CRUD Berita -->
+                <div id="crud-berita" class="admin-sub-content hidden space-y-6">
+                    <form onsubmit="saveBeritaAdmin(event)" class="bg-slate-50 p-4 rounded-2xl space-y-3 border border-slate-200">
+                        <h4 class="font-bold text-sm text-indigo-700" id="form-berita-title">+ Tambah / Edit Berita Desa</h4>
+                        <input type="hidden" id="adm-berita-id">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="adm-berita-judul" required placeholder="Judul Berita" class="clay-input px-3 py-2 text-sm">
+                            <input type="text" id="adm-berita-kategori" required placeholder="Kategori (Misal: Pembangunan, UMKM)" class="clay-input px-3 py-2 text-sm">
+                        </div>
+                        <textarea id="adm-berita-isi" required rows="3" placeholder="Isi ringkasan berita..." class="clay-input w-full px-3 py-2 text-sm"></textarea>
+                        <div class="flex gap-2">
+                            <button type="submit" class="clay-btn clay-blue px-5 py-2 text-xs">Simpan Berita</button>
+                            <button type="button" onclick="resetBeritaForm()" class="clay-btn bg-white px-4 py-2 text-xs text-slate-600">Reset</button>
+                        </div>
+                    </form>
+                    <div id="adm-berita-list" class="space-y-2"></div>
+                </div>
+
+                <!-- 3. CRUD Struktur Pemerintah -->
+                <div id="crud-struktur" class="admin-sub-content hidden space-y-6">
+                    <form onsubmit="saveStrukturAdmin(event)" class="bg-slate-50 p-4 rounded-2xl space-y-3 border border-slate-200">
+                        <h4 class="font-bold text-sm text-purple-700">+ Tambah / Edit Perangkat Desa</h4>
+                        <input type="hidden" id="adm-struktur-id">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" id="adm-struktur-nama" required placeholder="Nama Lengkap & Gelar" class="clay-input px-3 py-2 text-sm">
+                            <input type="text" id="adm-struktur-jabatan" required placeholder="Jabatan (Misal: Kepala Desa)" class="clay-input px-3 py-2 text-sm">
+                            <select id="adm-struktur-warna" class="clay-input px-3 py-2 text-sm">
+                                <option value="clay-blue">Warna 3D Biru</option>
+                                <option value="clay-pink">Warna 3D Pink</option>
+                                <option value="clay-green">Warna 3D Hijau</option>
+                                <option value="clay-purple">Warna 3D Ungu</option>
+                                <option value="clay-yellow">Warna 3D Kuning</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="clay-btn clay-purple px-5 py-2 text-xs">Simpan Perangkat</button>
+                    </form>
+                    <div id="adm-struktur-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- 4. CRUD Pendapatan APBDes -->
+                <div id="crud-pendapatan" class="admin-sub-content hidden space-y-6">
+                    <form onsubmit="savePendapatanAdmin(event)" class="bg-slate-50 p-4 rounded-2xl space-y-3 border border-slate-200">
+                        <h4 class="font-bold text-sm text-emerald-700">+ Tambah / Edit Sumber Pendapatan APBDes</h4>
+                        <input type="hidden" id="adm-pendapatan-id">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" id="adm-pendapatan-sumber" required placeholder="Sumber Dana (Misal: Dana Desa)" class="clay-input px-3 py-2 text-sm">
+                            <input type="number" id="adm-pendapatan-anggaran" required placeholder="Anggaran (Angka Rupiah)" class="clay-input px-3 py-2 text-sm">
+                            <input type="number" id="adm-pendapatan-realisasi" required placeholder="Realisasi (Angka Rupiah)" class="clay-input px-3 py-2 text-sm">
+                        </div>
+                        <button type="submit" class="clay-btn clay-green px-5 py-2 text-xs">Simpan Anggaran</button>
+                    </form>
+                    <div id="adm-pendapatan-list" class="space-y-2"></div>
+                </div>
+
+                <!-- 5. CRUD Layanan Warga -->
+                <div id="crud-layanan" class="admin-sub-content hidden space-y-4">
+                    <h4 class="font-bold text-sm text-slate-700">Daftar Permohonan Surat Warga (Ubah Status / Hapus)</h4>
+                    <div id="adm-layanan-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-3 sm:px-6 pb-8 pt-4">
+        <div class="clay-card p-6 text-center sm:flex sm:items-center sm:justify-between text-xs sm:text-sm text-slate-500">
+            <p class="font-bold text-slate-700">© 2026 Pemerintah Desa Suka Maju. Hak Cipta Dilindungi.</p>
+            <p class="mt-2 sm:mt-0">Sistem Informasi Desa Modern 3D Clay • Powered by Firebase</p>
+        </div>
+    </footer>
+
+    <!-- MODAL LOGIN ADMIN TERSEMBUNYI -->
+    <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="clay-card max-w-md w-full p-6 sm:p-8 relative animate-[bounce_0.3s_ease-out]">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 clay-purple mx-auto flex items-center justify-center text-2xl mb-3">
+                    <i class="fa-solid fa-wind"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800">Akses Dasbor Angin (Admin)</h3>
+                <p class="text-xs text-slate-500 mt-1">Masukkan kredensial administrator Desa Suka Maju</p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Username Admin</label>
+                    <input type="text" id="login-user" required placeholder="admin" class="clay-input w-full px-4 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
+                    <input type="password" id="login-pass" required placeholder="••••••" class="clay-input w-full px-4 py-2.5 text-sm">
+                </div>
+                <button type="submit" class="clay-btn clay-purple w-full py-3 text-sm">Masuk ke Sistem Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPT FIREBASE & LOGIKA APLIKASI SINGLE-FILE                         -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Konfigurasi Firebase (Otomatis memakai environment atau fallback config untuk GitHub/Vercel)
+        const defaultFirebaseConfig = {
+            apiKey: "AIzaSyD6rsa6h1RJLmwQgIC8XQ4aE0rJspmNQv4",
+            authDomain: "desa-suka-maju-f6ea1.firebaseapp.com",
+            projectId: "desa-suka-maju-f6ea1",
+            storageBucket: "desa-suka-maju-f6ea1.firebasestorage.app",
+            messagingSenderId: "592766494283",
+            appId: "1:592766494283:web:3e176b744c1b28e9808fce"
+        };
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' 
+            ? JSON.parse(__firebase_config) 
+            : defaultFirebaseConfig;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'desa-suka-maju-prod';
+
+        let app, auth, db;
+        let currentUser = null;
+        let isFirebaseReady = false;
+
+        // Data State Lokal & Sinkronisasi Cloud
+        let state = {
+            profil: {
+                penduduk: 4850,
+                kk: 1420,
+                laki: 2460,
+                perempuan: 2390,
+                sejarah: "Desa Suka Maju berdiri sejak tahun 1978 yang berawal dari pemukiman agraris subur di lereng perbukitan. Dengan semangat gotong royong masyarakat, Desa Suka Maju terus bertransformasi menjadi desa mandiri berbasis agrowisata, UMKM kreatif, dan digitalisasi pelayanan publik.",
+                visi: "Terwujudnya Desa Suka Maju yang Mandiri, Religius, Berdaya Saing Ekonomi, dan Unggul dalam Pelayanan Publik Berbasis Teknologi Digital."
+            },
+            berita: [
+                { id: 'b1', judul: 'Musyawarah Perencanaan Pembangunan Desa (Musrenbangdes) 2026', kategori: 'Pemerintahan', tanggal: '10 Des 2026', isi: 'Pemerintah Desa Suka Maju bersama BPD dan tokoh masyarakat menyepakati prioritas pembangunan infrastruktur jalan usaha tani dan digitalisasi balai desa.' },
+                { id: 'b2', judul: 'Panen Raya Padi Organik Kelompok Tani Maju Makmur', kategori: 'Pertanian', tanggal: '04 Des 2026', isi: 'Hasil panen padi organik Desa Suka Maju meningkat 22% pada musim tanam kedua tahun ini berkat sistem irigasi pintar.' },
+                { id: 'b3', judul: 'Pelatihan Digital Marketing bagi 50 Pelaku UMKM Desa', kategori: 'Ekonomi & UMKM', tanggal: '28 Nov 2026', isi: 'BUMDes Suka Maju mengadakan pelatihan pemasaran produk keripik singkong dan kerajinan bambu ke pasar nasional.' }
+            ],
+            struktur: [
+                { id: 's1', nama: 'H. Ahmad Fauzi, S.Sos', jabatan: 'Kepala Desa Suka Maju', warna: 'clay-blue' },
+                { id: 's2', nama: 'Rina Marlina, S.AP', jabatan: 'Sekretaris Desa', warna: 'clay-pink' },
+                { id: 's3', nama: 'Dedi Kurniawan, S.E', jabatan: 'Kaur Keuangan', warna: 'clay-green' },
+                { id: 's4', nama: 'Siti Aminah, S.Pd', jabatan: 'Kasi Pemerintahan & Pelayanan', warna: 'clay-purple' }
+            ],
+            pendapatan: [
+                { id: 'p1', sumber: 'Dana Desa (DD - APBN)', anggaran: 1050000000, realisasi: 980000000 },
+                { id: 'p2', sumber: 'Alokasi Dana Desa (ADD)', anggaran: 520000000, realisasi: 500000000 },
+                { id: 'p3', sumber: 'Pendapatan Asli Desa (PADes & BUMDes)', anggaran: 180000000, realisasi: 165000000 },
+                { id: 'p4', sumber: 'Bagi Hasil Pajak & Retribusi Daerah', anggaran: 100000000, realisasi: 95000000 }
+            ],
+            layanan: [
+                { id: 'l1', nama: 'Slamet Riyadi', nik: '1508041205880001', wa: '081234567890', jenis: 'Surat Keterangan Usaha (SKU)', keterangan: 'Pengajuan modal usaha warung sembako', status: 'Selesai', tanggal: '11 Des 2026' },
+                { id: 'l2', nama: 'Nurul Hidayah', nik: '1508045509950002', wa: '085266778899', jenis: 'Surat Keterangan Domisili', keterangan: 'Persyaratan administrasi perbankan', status: 'Diproses', tanggal: '12 Des 2026' }
+            ]
+        };
+
+        // Inisialisasi Firebase Auth & Firestore sesuai aturan wajib
+        async function initFirebase() {
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if (user) {
+                        isFirebaseReady = true;
+                        setupRealtimeListeners();
+                    }
+                });
+            } catch (err) {
+                console.warn("Mode Offline/Fallback aktif (Firebase belum dikonfigurasi):", err.message);
+                renderAllUI();
+            }
+        }
+
+        // Listener Real-time Firestore pada path /artifacts/{appId}/public/data/{collection}
+        function setupRealtimeListeners() {
+            if (!currentUser) return;
+
+            // 1. Listener Profil
+            const profilDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'desa_profil', 'main');
+            onSnapshot(profilDocRef, (snap) => {
+                if (snap.exists()) {
+                    state.profil = { ...state.profil, ...snap.data() };
+                    renderAllUI();
+                } else {
+                    setDoc(profilDocRef, state.profil).catch(() => {});
+                }
+            }, (err) => console.error("Profil listener error:", err));
+
+            // 2. Listener Berita
+            const beritaCol = collection(db, 'artifacts', appId, 'public', 'data', 'desa_berita');
+            onSnapshot(beritaCol, (snapshot) => {
+                if (!snapshot.empty) {
+                    state.berita = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                }
+                renderAllUI();
+            }, (err) => console.error("Berita listener error:", err));
+
+            // 3. Listener Struktur
+            const strukturCol = collection(db, 'artifacts', appId, 'public', 'data', 'desa_struktur');
+            onSnapshot(strukturCol, (snapshot) => {
+                if (!snapshot.empty) {
+                    state.struktur = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                }
+                renderAllUI();
+            }, (err) => console.error("Struktur listener error:", err));
+
+            // 4. Listener Pendapatan
+            const pendapatanCol = collection(db, 'artifacts', appId, 'public', 'data', 'desa_pendapatan');
+            onSnapshot(pendapatanCol, (snapshot) => {
+                if (!snapshot.empty) {
+                    state.pendapatan = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                }
+                renderAllUI();
+            }, (err) => console.error("Pendapatan listener error:", err));
+
+            // 5. Listener Layanan Warga
+            const layananCol = collection(db, 'artifacts', appId, 'public', 'data', 'desa_layanan');
+            onSnapshot(layananCol, (snapshot) => {
+                if (!snapshot.empty) {
+                    state.layanan = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                }
+                renderAllUI();
+            }, (err) => console.error("Layanan listener error:", err));
+        }
+
+        // Ekspos fungsi CRUD ke Global Window
+        window.appState = state;
+
+        window.saveProfilAdmin = async (e) => {
+            e.preventDefault();
+            const updated = {
+                penduduk: Number(document.getElementById('adm-penduduk').value),
+                kk: Number(document.getElementById('adm-kk').value),
+                laki: Number(document.getElementById('adm-laki').value),
+                perempuan: Number(document.getElementById('adm-perempuan').value),
+                sejarah: document.getElementById('adm-sejarah').value,
+                visi: document.getElementById('adm-visi').value
+            };
+            state.profil = { ...state.profil, ...updated };
+            if (isFirebaseReady && currentUser) {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'desa_profil', 'main'), state.profil);
+            }
+            renderAllUI();
+            showToast("Profil & Statistik Desa berhasil diperbarui!", "success");
+        };
+
+        window.saveBeritaAdmin = async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('adm-berita-id').value;
+            const data = {
+                judul: document.getElementById('adm-berita-judul').value,
+                kategori: document.getElementById('adm-berita-kategori').value,
+                isi: document.getElementById('adm-berita-isi').value,
+                tanggal: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+            };
+
+            if (isFirebaseReady && currentUser) {
+                if (id && !id.startsWith('b')) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'desa_berita', id), data);
+                } else {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'desa_berita'), data);
+                }
+            } else {
+                if (id) {
+                    const idx = state.berita.findIndex(b => b.id === id);
+                    if (idx > -1) state.berita[idx] = { id, ...data };
+                } else {
+                    state.berita.unshift({ id: 'b' + Date.now(), ...data });
+                }
+            }
+            resetBeritaForm();
+            renderAllUI();
+            showToast("Berita desa berhasil disimpan!", "success");
+        };
+
+        window.deleteBeritaAdmin = async (id) => {
+            if (isFirebaseReady && currentUser && !id.startsWith('b')) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'desa_berita', id));
+            } else {
+                state.berita = state.berita.filter(b => b.id !== id);
+            }
+            renderAllUI();
+            showToast("Berita berhasil dihapus.", "info");
+        };
+
+        window.saveStrukturAdmin = async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('adm-struktur-id').value;
+            const data = {
+                nama: document.getElementById('adm-struktur-nama').value,
+                jabatan: document.getElementById('adm-struktur-jabatan').value,
+                warna: document.getElementById('adm-struktur-warna').value
+            };
+
+            if (isFirebaseReady && currentUser) {
+                if (id && !id.startsWith('s')) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'desa_struktur', id), data);
+                } else {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'desa_struktur'), data);
+                }
+            } else {
+                if (id) {
+                    const idx = state.struktur.findIndex(s => s.id === id);
+                    if (idx > -1) state.struktur[idx] = { id, ...data };
+                } else {
+                    state.struktur.push({ id: 's' + Date.now(), ...data });
+                }
+            }
+            document.getElementById('adm-struktur-id').value = '';
+            document.getElementById('adm-struktur-nama').value = '';
+            document.getElementById('adm-struktur-jabatan').value = '';
+            renderAllUI();
+            showToast("Perangkat desa berhasil disimpan!", "success");
+        };
+
+        window.deleteStrukturAdmin = async (id) => {
+            if (isFirebaseReady && currentUser && !id.startsWith('s')) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'desa_struktur', id));
+            } else {
+                state.struktur = state.struktur.filter(s => s.id !== id);
+            }
+            renderAllUI();
+            showToast("Data perangkat dihapus.", "info");
+        };
+
+        window.savePendapatanAdmin = async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('adm-pendapatan-id').value;
+            const data = {
+                sumber: document.getElementById('adm-pendapatan-sumber').value,
+                anggaran: Number(document.getElementById('adm-pendapatan-anggaran').value),
+                realisasi: Number(document.getElementById('adm-pendapatan-realisasi').value)
+            };
+
+            if (isFirebaseReady && currentUser) {
+                if (id && !id.startsWith('p')) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'desa_pendapatan', id), data);
+                } else {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'desa_pendapatan'), data);
+                }
+            } else {
+                if (id) {
+                    const idx = state.pendapatan.findIndex(p => p.id === id);
+                    if (idx > -1) state.pendapatan[idx] = { id, ...data };
+                } else {
+                    state.pendapatan.push({ id: 'p' + Date.now(), ...data });
+                }
+            }
+            document.getElementById('adm-pendapatan-id').value = '';
+            document.getElementById('adm-pendapatan-sumber').value = '';
+            document.getElementById('adm-pendapatan-anggaran').value = '';
+            document.getElementById('adm-pendapatan-realisasi').value = '';
+            renderAllUI();
+            showToast("Data anggaran APBDes diperbarui!", "success");
+        };
+
+        window.deletePendapatanAdmin = async (id) => {
+            if (isFirebaseReady && currentUser && !id.startsWith('p')) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'desa_pendapatan', id));
+            } else {
+                state.pendapatan = state.pendapatan.filter(p => p.id !== id);
+            }
+            renderAllUI();
+            showToast("Item pendapatan dihapus.", "info");
+        };
+
+        window.submitLayananWarga = async (e) => {
+            e.preventDefault();
+            const data = {
+                nama: document.getElementById('layanan-nama').value,
+                nik: document.getElementById('layanan-nik').value,
+                wa: document.getElementById('layanan-wa').value,
+                jenis: document.getElementById('layanan-jenis').value,
+                keterangan: document.getElementById('layanan-keterangan').value,
+                status: 'Menunggu Verifikasi',
+                tanggal: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+            };
+
+            if (isFirebaseReady && currentUser) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'desa_layanan'), data);
+            } else {
+                state.layanan.unshift({ id: 'l' + Date.now(), ...data });
+            }
+            e.target.reset();
+            renderAllUI();
+            showToast("Permohonan layanan berhasil dikirim! Silakan pantau status antrean.", "success");
+        };
+
+        window.updateStatusLayanan = async (id, newStatus) => {
+            if (isFirebaseReady && currentUser && !id.startsWith('l')) {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'desa_layanan', id), { status: newStatus });
+            } else {
+                const idx = state.layanan.findIndex(l => l.id === id);
+                if (idx > -1) state.layanan[idx].status = newStatus;
+            }
+            renderAllUI();
+            showToast(`Status permohonan diubah menjadi: ${newStatus}`, "success");
+        };
+
+        window.deleteLayananAdmin = async (id) => {
+            if (isFirebaseReady && currentUser && !id.startsWith('l')) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'desa_layanan', id));
+            } else {
+                state.layanan = state.layanan.filter(l => l.id !== id);
+            }
+            renderAllUI();
+            showToast("Data permohonan dihapus.", "info");
+        };
+
+        // Jalankan inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            initFirebase();
+            renderAllUI();
+        });
+    </script>
+
+    <!-- SCRIPT UI, CHARTS & NAVIGASI -->
+    <script>
+        let isAdminLoggedIn = false;
+        let charts = {};
+
+        // Navigasi Tab Utama
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tabId) btn.classList.add('active');
+            });
+
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            if (tabId === 'infografis' || tabId === 'pendapatan') {
+                setTimeout(renderCharts, 100);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Trigger Login Admin Tersembunyi (Ikon Angin di Pojok Kanan)
+        function openAdminTrigger() {
+            if (isAdminLoggedIn) {
+                switchTab('admin');
+            } else {
+                document.getElementById('modal-admin-login').classList.remove('hidden');
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('modal-admin-login').classList.add('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-user').value.trim();
+            const pass = document.getElementById('login-pass').value.trim();
+
+            // Kredensial Default Admin Desa Suka Maju
+            if (user === 'admin' && pass === 'sukamaju123') {
+                isAdminLoggedIn = true;
+                closeAdminModal();
+                document.getElementById('admin-badge').classList.remove('hidden');
+                document.getElementById('admin-badge').classList.add('inline-flex');
+                populateAdminInputs();
+                switchTab('admin');
+                showToast("Selamat datang, Administrator Desa Suka Maju!", "success");
+            } else {
+                showToast("Username atau kata sandi salah!", "error");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('admin-badge').classList.add('hidden');
+            document.getElementById('admin-badge').classList.remove('inline-flex');
+            switchTab('home');
+            showToast("Anda telah keluar dari Mode Admin.", "info");
+        }
+
+        function switchAdminSubTab(subId) {
+            document.querySelectorAll('.admin-sub-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(subId).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-sub-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('text-slate-600');
+            });
+            event.target.classList.add('bg-indigo-600', 'text-white');
+            event.target.classList.remove('text-slate-600');
+        }
+
+        function populateAdminInputs() {
+            const p = window.appState.profil;
+            document.getElementById('adm-penduduk').value = p.penduduk;
+            document.getElementById('adm-kk').value = p.kk;
+            document.getElementById('adm-laki').value = p.laki;
+            document.getElementById('adm-perempuan').value = p.perempuan;
+            document.getElementById('adm-sejarah').value = p.sejarah;
+            document.getElementById('adm-visi').value = p.visi;
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num).toLocaleString('id-ID');
+        }
+
+        // Render Seluruh Komponen UI dari State
+        function renderAllUI() {
+            if (!window.appState) return;
+            const s = window.appState;
+
+            // 1. Update Statistik Home & Infografis
+            document.getElementById('stat-penduduk').innerText = Number(s.profil.penduduk).toLocaleString('id-ID');
+            document.getElementById('stat-kk').innerText = Number(s.profil.kk).toLocaleString('id-ID');
+            document.getElementById('info-laki').innerText = Number(s.profil.laki).toLocaleString('id-ID');
+            document.getElementById('info-perempuan').innerText = Number(s.profil.perempuan).toLocaleString('id-ID');
+
+            // 2. Update Profil
+            document.getElementById('profil-sejarah').innerText = s.profil.sejarah;
+            document.getElementById('profil-visi').innerText = `"${s.profil.visi}"`;
+
+            // 3. Render Berita (Home & Tab Berita)
+            renderBerita();
+
+            // 4. Render Struktur Pemerintah
+            const strukturGrid = document.getElementById('struktur-grid');
+            strukturGrid.innerHTML = s.struktur.map(item => `
+                <div class="${item.warna || 'clay-blue'} p-6 text-center flex flex-col items-center justify-center">
+                    <div class="w-20 h-20 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center text-3xl mb-4 shadow-inner">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3 class="font-bold text-lg leading-snug">${item.nama}</h3>
+                    <span class="mt-2 px-3 py-1 rounded-full bg-black/15 text-xs font-bold">${item.jabatan}</span>
+                </div>
+            `).join('');
+
+            // 5. Render Pendapatan APBDes
+            let totalAnggaran = 0;
+            const tbody = document.getElementById('pendapatan-table-body');
+            tbody.innerHTML = s.pendapatan.map(p => {
+                totalAnggaran += Number(p.anggaran);
+                const persen = p.anggaran > 0 ? Math.round((p.realisasi / p.anggaran) * 100) : 0;
+                return `
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="p-3.5 font-bold text-slate-700">${p.sumber}</td>
+                        <td class="p-3.5 font-semibold text-slate-600">${formatRupiah(p.anggaran)}</td>
+                        <td class="p-3.5 font-semibold text-emerald-600">${formatRupiah(p.realisasi)}</td>
+                        <td class="p-3.5">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">${persen}%</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('total-apbdes-display').innerText = formatRupiah(totalAnggaran);
+            document.getElementById('stat-apbdes').innerText = 'Rp ' + (totalAnggaran / 1000000000).toFixed(2) + ' M';
+
+            // 6. Render Layanan Warga
+            const layananList = document.getElementById('layanan-status-list');
+            layananList.innerHTML = s.layanan.map(l => {
+                let badgeColor = 'bg-amber-100 text-amber-700';
+                if (l.status === 'Selesai') badgeColor = 'bg-emerald-100 text-emerald-700';
+                if (l.status === 'Diproses') badgeColor = 'bg-blue-100 text-blue-700';
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">${l.nama}</p>
+                            <p class="text-xs text-indigo-600 font-semibold">${l.jenis}</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">${l.tanggal}</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeColor}">${l.status}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // 7. Render Daftar CRUD di Dasbor Admin
+            renderAdminLists();
+        }
+
+        function renderBerita() {
+            const s = window.appState;
+            const query = (document.getElementById('search-berita')?.value || '').toLowerCase();
+            const filtered = s.berita.filter(b => b.judul.toLowerCase().includes(query) || b.kategori.toLowerCase().includes(query));
+
+            const colors = ['clay-blue', 'clay-pink', 'clay-green', 'clay-purple'];
+            const cardHTML = (item, idx) => `
+                <article class="clay-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold text-white ${colors[idx % colors.length]}">${item.kategori}</span>
+                            <span class="text-xs text-slate-400 font-semibold"><i class="fa-regular fa-calendar"></i> ${item.tanggal}</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-slate-800 mb-2 leading-snug">${item.judul}</h4>
+                        <p class="text-sm text-slate-600 line-clamp-3">${item.isi}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-600">
+                        <span>Admin Desa Suka Maju</span>
+                        <span><i class="fa-solid fa-check-circle text-emerald-500"></i> Terverifikasi</span>
+                    </div>
+                </article>
+            `;
+
+            document.getElementById('berita-list-container').innerHTML = filtered.map((b, i) => cardHTML(b, i)).join('');
+            document.getElementById('home-berita-grid').innerHTML = s.berita.slice(0, 3).map((b, i) => cardHTML(b, i)).join('');
+        }
+
+        function renderAdminLists() {
+            const s = window.appState;
+
+            // Admin Berita List
+            document.getElementById('adm-berita-list').innerHTML = s.berita.map(b => `
+                <div class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="font-bold text-sm text-slate-800">${b.judul}</p>
+                        <p class="text-xs text-slate-500">${b.kategori} • ${b.tanggal}</p>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="editBeritaAdmin('${b.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-700 text-xs font-bold">Edit</button>
+                        <button onclick="deleteBeritaAdmin('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Admin Struktur List
+            document.getElementById('adm-struktur-list').innerHTML = s.struktur.map(st => `
+                <div class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <p class="font-bold text-sm text-slate-800">${st.nama}</p>
+                        <p class="text-xs text-indigo-600 font-semibold">${st.jabatan}</p>
+                    </div>
+                    <button onclick="deleteStrukturAdmin('${st.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>
+                </div>
+            `).join('');
+
+            // Admin Pendapatan List
+            document.getElementById('adm-pendapatan-list').innerHTML = s.pendapatan.map(p => `
+                <div class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <p class="font-bold text-sm text-slate-800">${p.sumber}</p>
+                        <p class="text-xs text-emerald-600 font-semibold">Anggaran: ${formatRupiah(p.anggaran)} | Realisasi: ${formatRupiah(p.realisasi)}</p>
+                    </div>
+                    <button onclick="deletePendapatanAdmin('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>
+                </div>
+            `).join('');
+
+            // Admin Layanan Warga List
+            document.getElementById('adm-layanan-list').innerHTML = s.layanan.map(l => `
+                <div class="p-4 bg-white rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-sm text-slate-800">${l.nama} <span class="text-xs font-normal text-slate-500">(NIK: ${l.nik})</span></p>
+                        <p class="text-xs font-bold text-indigo-600">${l.jenis} • WA: ${l.wa}</p>
+                        <p class="text-xs text-slate-600 mt-1">Keperluan: ${l.keterangan}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select onchange="updateStatusLayanan('${l.id}', this.value)" class="clay-input px-2.5 py-1.5 text-xs font-bold">
+                            <option value="Menunggu Verifikasi" ${l.status === 'Menunggu Verifikasi' ? 'selected' : ''}>Menunggu Verifikasi</option>
+                            <option value="Diproses" ${l.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
+                            <option value="Selesai" ${l.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                        </select>
+                        <button onclick="deleteLayananAdmin('${l.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function editBeritaAdmin(id) {
+            const item = window.appState.berita.find(b => b.id === id);
+            if (!item) return;
+            document.getElementById('adm-berita-id').value = item.id;
+            document.getElementById('adm-berita-judul').value = item.judul;
+            document.getElementById('adm-berita-kategori').value = item.kategori;
+            document.getElementById('adm-berita-isi').value = item.isi;
+        }
+
+        function resetBeritaForm() {
+            document.getElementById('adm-berita-id').value = '';
+            document.getElementById('adm-berita-judul').value = '';
+            document.getElementById('adm-berita-kategori').value = '';
+            document.getElementById('adm-berita-isi').value = '';
+        }
+
+        // Render Grafik Chart.js
+        function renderCharts() {
+            // Chart Pendidikan
+            const ctxEdu = document.getElementById('chartPendidikan');
+            if (ctxEdu) {
+                if (charts.edu) charts.edu.destroy();
+                charts.edu = new Chart(ctxEdu, {
+                    type: 'bar',
+                    data: {
+                        labels: ['SD/Sederajat', 'SMP/Sederajat', 'SMA/SMK', 'Diploma/S1', 'S2/S3'],
+                        datasets: [{
+                            label: 'Jumlah Warga',
+                            data: [1120, 1280, 1650, 740, 60],
+                            backgroundColor: ['#4f86f7', '#ff6b9d', '#06d6a0', '#8338ec', '#ffbe0b'],
+                            borderRadius: 12
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                });
+            }
+
+            // Chart Pekerjaan
+            const ctxJob = document.getElementById('chartPekerjaan');
+            if (ctxJob) {
+                if (charts.job) charts.job.destroy();
+                charts.job = new Chart(ctxJob, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Petani & Pekebun', 'Wiraswasta / UMKM', 'Karyawan Swasta', 'PNS / TNI / Polri', 'Pelajar & Lainnya'],
+                        datasets: [{
+                            data: [42, 24, 15, 7, 12],
+                            backgroundColor: ['#06d6a0', '#ff6b9d', '#4f86f7', '#ffbe0b', '#8338ec'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }
+
+            // Chart Pendapatan APBDes
+            const ctxApb = document.getElementById('chartPendapatan');
+            if (ctxApb && window.appState) {
+                if (charts.apb) charts.apb.destroy();
+                charts.apb = new Chart(ctxApb, {
+                    type: 'pie',
+                    data: {
+                        labels: window.appState.pendapatan.map(p => p.sumber),
+                        datasets: [{
+                            data: window.appState.pendapatan.map(p => p.anggaran),
+                            backgroundColor: ['#4f86f7', '#ff6b9d', '#06d6a0', '#ffbe0b', '#8338ec'],
+                            borderWidth: 2,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }
+        }
+
+        // Notifikasi Toast
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'success' ? 'clay-green' : type === 'error' ? 'clay-pink' : 'clay-blue';
+            toast.className = `${bg} px-5 py-3.5 text-sm font-bold flex items-center gap-3 shadow-xl transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid fa-bell"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
